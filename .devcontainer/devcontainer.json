@@ -1,4 +1,5 @@
 {
+  "name": "Servidor 24/7 Gratuito",
   "image": "mcr.microsoft.com/vscode/devcontainers/python:3.11",
   "customizations": {
     "vscode": {
@@ -11,6 +12,14 @@
       }
     }
   },
+  "postCreateCommand": "pip install -r requirements.txt && python /workspaces/servidor-gratuito-24x7/app.py &",
   "forwardPorts": [8080],
-  "postCreateCommand": "pip install -r requirements.txt && python /workspaces/servidor-gratuito-24x7/server.py &"
+  "portsAttributes": {
+    "8080": {
+      "label": "Servidor Web 24/7",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "remoteUser": "codespace"
 }

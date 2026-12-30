@@ -40,6 +40,8 @@ def run_command(cmd):
     return jsonify({"error": "Comando no permitido"}), 403
 
 if __name__ == '__main__':
-    print("🚀 Servidor iniciando en puerto 8080...")
-    print("🌐 Accede a: http://localhost:8080")
-    app.run(host='0.0.0.0', port=8080, debug=False, threaded=True)
+    import os
+    port = int(os.environ.get('PORT', 8080))
+    print(f"🚀 Servidor iniciando en puerto {port}...")
+    print(f"🌐 Accede a: http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, debug=False, threaded=True)
